@@ -1,6 +1,6 @@
 {
-  "numara": 8,
+  "numara": 9,
   "ad": "1.0.0",
-  "dosya": "https://github.com/TugayKarapinar/hallet-davet/releases/download/surum-8/Hallet.apk",
-  "notlar": "Listelerde kişiler artık simgeyle gösteriliyor, ortak listelerde Kişiler bölümü var."
+  "dosya": "https://github.com/TugayKarapinar/hallet-davet/releases/download/surum-9/Hallet.apk",
+  "notlar": "Uzun adlar ve kalabalık listeler artık düzgün görünüyor."
 }
