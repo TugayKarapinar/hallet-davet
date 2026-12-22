@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hallet'e davet</title>
+<meta property="og:title" content="Hallet'e davet">
+<meta property="og:description" content="Ortak listeye katılmak için dokun.">
+<style>
+  :root { color-scheme: light; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #EDF0F4; color: #15202B;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { width: 100%; max-width: 420px; padding: 32px 24px; box-sizing: border-box; }
+  h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+  p { margin: 0 0 16px; font-size: 18px; line-height: 1.45; color: #3D4A57; }
+  a.dugme {
+    display: block; margin-top: 24px; padding: 18px 16px; border-radius: 16px;
+    background: #2447D8; color: #FFFFFF; text-align: center; text-decoration: none;
+    font-size: 17px; font-weight: 800;
+  }
+  .not { font-size: 15px; color: #44525F; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hallet</h1>
+  <div id="davet">
+    <p>Bir listeye davet edildin. Hallet'te açınca davetin ayrıntılarını görüp katılabilirsin.</p>
+    <a class="dugme" id="ac" href="#">Hallet'te aç</a>
+  </div>
+  <div id="yok" hidden>
+    <p>Hallet bu telefonda yüklü değil. Seni davet eden kişiden kurulum dosyasını iste, kurduktan sonra bu linke tekrar dokun.</p>
+  </div>
+  <div id="hata" hidden>
+    <p>Bu davet linki eksik ya da bozuk. Seni davet eden kişiden yeni bir link iste.</p>
+  </div>
+</main>
+<script>
+  // Bu sayfa yalnızca davet kodunu Hallet uygulamasına iletir. Hiçbir şey
+  // kaydetmez ve hiçbir yere göndermez.
+  (function () {
+    var sorgu = new URLSearchParams(location.search);
+    var kod = sorgu.get('kod') || '';
+    function goster(id) {
+      document.getElementById('davet').hidden = true;
+      document.getElementById(id).hidden = false;
+    }
+    if (!/^[A-Za-z0-9]{1,64}$/.test(kod)) return goster('hata');
+    // Uygulama yoksa Android tarayıcısı buraya geri döner.
+    if (sorgu.get('yok') === '1') return goster('yok');
+    var android = /Android/i.test(navigator.userAgent);
+    var geri = location.origin + location.pathname + '?kod=' + kod + '&yok=1';
+    var adres = android
+      ? 'intent://katil/' + kod + '#Intent;scheme=hallet;package=com.tugaykarapinar.hallet;S.browser_fallback_url=' + encodeURIComponent(geri) + ';end'
+      : 'hallet://katil/' + kod;
+    var dugme = document.getElementById('ac');
+    dugme.href = adres;
+    // Tarayıcı izin verirse uygulama kendiliğinden açılır, vermezse düğme kalır.
+    location.replace(adres);
+  })();
+</script>
+</body>
+</html>
