@@ -1,6 +1,6 @@
 {
-  "numara": 3,
+  "numara": 4,
   "ad": "1.0.0",
-  "dosya": "https://github.com/TugayKarapinar/hallet-davet/releases/download/surum-3/Hallet.apk",
-  "notlar": "Uygulama içi güncelleme ve karşılama ekranı geldi."
+  "dosya": "https://github.com/TugayKarapinar/hallet-davet/releases/download/surum-4/Hallet.apk",
+  "notlar": "Arkadaşlara takma ad, kodla ve şifreyle giriş geldi."
 }
