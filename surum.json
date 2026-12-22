@@ -1,6 +1,6 @@
 {
-  "numara": 11,
+  "numara": 12,
   "ad": "1.0.0",
-  "dosya": "https://github.com/TugayKarapinar/hallet-davet/releases/download/surum-11/Hallet.apk",
-  "notlar": "Her gün seçeneği ve düzenli hatırlatma saatleri."
+  "dosya": "https://github.com/TugayKarapinar/hallet-davet/releases/download/surum-12/Hallet.apk",
+  "notlar": "Yeni ferah görünüm: günlük ilerleme kartı, renkli liste etiketleri, ince ilerleme çizgileri. Eklendi notu artık kendiliğinden kapanıyor."
 }
