@@ -1,6 +1,6 @@
 {
-  "numara": 12,
+  "numara": 13,
   "ad": "1.0.0",
-  "dosya": "https://github.com/TugayKarapinar/hallet-davet/releases/download/surum-12/Hallet.apk",
-  "notlar": "Yeni ferah görünüm: günlük ilerleme kartı, renkli liste etiketleri, ince ilerleme çizgileri. Eklendi notu artık kendiliğinden kapanıyor."
+  "dosya": "https://github.com/TugayKarapinar/hallet-davet/releases/download/surum-13/Hallet.apk",
+  "notlar": "Yeni uygulama ikonu ve logo. İşler her yerde sağa kaydırılarak biter, Hallettiklerim'den sola kaydırılarak geri alınır. Telefonun alt düğmeleri artık ekranın sonunu kesmiyor."
 }
